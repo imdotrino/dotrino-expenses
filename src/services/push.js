@@ -7,11 +7,11 @@ import { APP } from '../lib/reminders.js'
 const PROXY_URL = 'wss://proxy.dotrino.com'
 
 /**
- * Una conexión corta al proxio, solo para programar timbres (sin WebRTC ni reconexión).
+ * Una conexión corta, solo para programar timbres: sin reconexión y sin aceptar canales directos.
  * @returns {Promise<WebSocketProxyClient>}
  */
 export async function connectProxy () {
-  const client = new WebSocketProxyClient({ url: PROXY_URL, app: APP, enableWebRTC: false, autoReconnect: false })
+  const client = new WebSocketProxyClient({ url: PROXY_URL, app: APP, autoReconnect: false, acceptDirectFrom: () => false })
   await client.connect()
   return client
 }

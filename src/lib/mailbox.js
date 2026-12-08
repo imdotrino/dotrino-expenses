@@ -30,7 +30,7 @@ export async function findAgents () {
   const members = await listAgentsByLabel(id)
   if (!members.length) return { state: 'found', link, agents: [] }
   const { WebSocketProxyClient } = await import('@dotrino/proxy-client')
-  const probe = new WebSocketProxyClient({ url: link.proxy, enableWebRTC: false, autoReconnect: false })
+  const probe = new WebSocketProxyClient({ url: link.proxy, autoReconnect: false, acceptDirectFrom: () => false })
   try {
     await probe.connect()
     const alive = await probeAgents(probe, members.map((m) => m.sub))
